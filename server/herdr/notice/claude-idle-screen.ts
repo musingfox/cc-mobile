@@ -13,7 +13,7 @@
  *
  *     Accessing workspace:
  *
- *     /private/tmp/cf-0802-JmBO/probe/cwd
+ *     /private/tmp/wk-0802-JmBO/probe/cwd
  *
  *     Quick safety check: Is this a project you created or one you trust?
  */

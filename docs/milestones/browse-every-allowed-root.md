@@ -50,5 +50,5 @@ depends: []
 
 ## Suggested skills
 
-- `cf:cf`：實作入口。以這份文件為種子，自己完成研究、規劃與把關。
+- `method:method`：實作入口。以這份文件為種子，自己完成拆分、派工與把關。
 - `run`：設定兩個根目錄啟動 dev server，在真的 app 裡點過每個根目錄，確認畫面上沒有 `path_not_allowed`。

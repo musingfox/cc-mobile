@@ -1,6 +1,6 @@
 ---
 status: done
-delivered: deeb3e5   # cf/push-state-driven 的程式碼末端；這份文件與 ADR-017 是它之後的一個提交。bun test 1915 pass / 0 fail，tsc 與 base 同為 26
+delivered: deeb3e5   # 實作分支（未保留）的程式碼末端；這份文件與 ADR-017 是它之後的一個提交。bun test 1915 pass / 0 fail，tsc 與 base 同為 26
 depends: []
 ---
 
