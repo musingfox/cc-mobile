@@ -139,8 +139,8 @@ decides the unattended countdown: a permission prompt nobody answers is still
 `esc` there cancels the question instead of declining a tool.
 `permission_request.autoDenyMs` is that countdown, as the time left when the
 frame was sent, and it is present only while the countdown runs; the card shows
-no number without it. CLAUDE.md's protocol section has the freeze and replay
-rules.
+no number without it. The freeze and replay rules are in `pause` and `resume`
+in `server/herdr/permission/native-permission.ts`.
 
 `transcript_page_request` / `transcript_page` are the history pull: the phone
 asks a live session for one page of its own backlog and gets it outside the live
@@ -528,7 +528,7 @@ cloudflared tunnel --url http://localhost:3001
 3. **The session list discloses an ungated pane** — a `no permission gate` badge means that agent's argv says it will not stop to ask. Reading that flag is not setting it, and the badge never blocks driving the pane (Decision H4).
 4. **Session persistence** — SDK sessions are resumed via `resume: sessionId` option in each `query()` call.
 5. **WebSocket reconnect** — client auto-reconnects with exponential backoff (1s → 30s max).
-6. **Every write is recorded** — `~/.claude-mobile/audit/audit.jsonl`, one line per prompt send, permission answer, and key send, 0600 in a 0700 directory. It names the device and the outcome and never the text, so it is evidence of what was done rather than a copy of it. Full description in CLAUDE.md's **Write Audit** section.
+6. **Every write is recorded** — `~/.claude-mobile/audit/audit.jsonl`, one line per prompt send, permission answer, and key send, 0600 in a 0700 directory. It names the device and the outcome and never the text, so it is evidence of what was done rather than a copy of it. The record format, file modes and rotation are in `server/audit/audit-log.ts`.
 
 ## SDK API Quick Reference
 

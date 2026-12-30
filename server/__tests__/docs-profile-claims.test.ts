@@ -12,7 +12,7 @@
  * The retired sentence is assembled from fragments so this file does not
  * trip its own assertion.
  *
- * The second pair guards discoverability rather than truth: a wire field a
+ * The last case guards discoverability rather than truth: a wire field a
  * client must send (`profileId`) and one the server sends back
  * (`agentProfiles`) have to be findable in the protocol docs, or the only
  * description of the contract is the schema.
@@ -38,11 +38,11 @@ const RETIRED_CLAIM = [
 ].join("");
 
 describe("SecurityClaimDocCorrection", () => {
-  test("CLAUDE.md credits the operator, not an absolute guarantee", () => {
-    const claudeMd = readDoc("CLAUDE.md");
+  test("AGENTS.md credits the operator, not an absolute guarantee", () => {
+    const agentsMd = readDoc("AGENTS.md");
 
-    expect(claudeMd).toContain("operator-declared profile");
-    expect(claudeMd).not.toContain(RETIRED_CLAIM);
+    expect(agentsMd).toContain("operator-declared profile");
+    expect(agentsMd).not.toContain(RETIRED_CLAIM);
   });
 
   test("the AGENTS.md paragraph about argvFor names launch profiles", () => {
@@ -55,13 +55,6 @@ describe("SecurityClaimDocCorrection", () => {
 });
 
 describe("ProfileProtocolDocumented", () => {
-  test("CLAUDE.md's protocol section names both profile fields", () => {
-    const claudeMd = readDoc("CLAUDE.md");
-
-    expect(claudeMd).toContain("profileId");
-    expect(claudeMd).toContain("agentProfiles");
-  });
-
   test("the cc-mobile.md spec names both profile fields", () => {
     const spec = readDoc("cc-mobile.md");
 

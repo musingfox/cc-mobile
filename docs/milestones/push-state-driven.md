@@ -30,7 +30,7 @@ depends: []
 - **`blocked` → 立刻發、不進窗口**，觸發改為 herdr 回報的原始狀態，不再等 `native-permission` 舉起卡片。**這是使用者明知代價後的選擇**：自 #33 起刻意不舉卡片的畫面今後會震手機，而手機上沒有可按的東西。#33 對**卡片**的裁決不動。
   **實作階段更正**：原本寫「herdr 未判種類的 pane」屬於這一類是錯的——`permissionAppliesTo("blocked", undefined)` 回傳 true（`server/herdr/backend.ts:190-197`，`backend.test.ts:345,353` 釘住），未判種類的 pane 今天就會舉卡片也會推播。正確集合是：(1) 明確已知但非 claude/omp 的種類；(2) omp 畫面無法解析（`native-permission.ts:310`）；(3) `paneRead` 自己丟例外（任何文件都沒寫過）；(4) 指紋相同的重複 `blocked`。
 - **重複的 `blocked` 只震一次**：原本擋重複的是 `native-permission.ts:306`，繞過卡片後失效。以 pane 為單位上閂，進入 `blocked` 發一次、離開才解除。
-- **`done` → 45 秒窗口**，窗口內所有 settled 的 pane 合併成一則。payload 是固定通用字串（CLAUDE.md「Background Push」，穿越 APNs 的既有裁決），本就不指名 pane，合併不損失資訊。
+- **`done` → 45 秒窗口**，窗口內所有 settled 的 pane 合併成一則。payload 是固定通用字串（ADR-017，穿越 APNs 的既有裁決），本就不指名 pane，合併不損失資訊。
 - **窗口的取消由狀態本身驅動**：`idle` 既不發也不取消（`done` 被看過會衰減成 `idle`，那是同一個回合），其餘任何狀態都取消該 pane 的待發通知，下一次 `done` 開新窗口。
   **實作階段更正**：原本寫「到期檢查沒有開始新回合且現在沒在忙」，其動機是迴避「`done` 會不會在窗口內自己衰減」這個未量測的量。那個問題不成立——`pane-events.ts` 舊註解把 `done → idle` 說成「投遞後衰減」是錯的框架，herdr 沒有時間性衰減，`done` 的意思是「idle 且還沒被看過」，轉換由 focus 標記已看過驅動（上游 v0.9.0 socket-api 文件；CHANGELOG 0.4.5 加入、0.7.3 修 socket focus）。`done` 會一直是 done 直到有人 focus，所以窗口不需要任何防衰減設計。
 - **雙算在來源根治**：事件路徑推進狀態時一併推進 `seq`，後續 snapshot 不再視為新的 settled。
@@ -38,7 +38,7 @@ depends: []
 
 ## 刻意留給下一層的
 
-- **attempt log 要不要帶 paneId**。沒有它，「合併成一則」沒有觀測面；但那六欄是 CLAUDE.md 明寫、測試逐字釘住的磁碟格式，加一欄是格式變更，且把「哪個 pane 造成推播」寫進一個刻意不記錄內容的檔案——獨立的隱私與格式決定。
+- **attempt log 要不要帶 paneId**。沒有它，「合併成一則」沒有觀測面；但那六欄是 `server/push/attempt-log.ts` 定義、測試逐字釘住的磁碟格式，加一欄是格式變更，且把「哪個 pane 造成推播」寫進一個刻意不記錄內容的檔案——獨立的隱私與格式決定。
 - **前景抑制怎麼接窗口**（vault `push-foreground-suppress`）：到期那刻裝置在前景要怎麼算，窗口存在後才問得出來。
 - **合併後的文案**（vault `push-meaningful-copy`）：一則通知可能代表多個 pane，「說出是哪個 session」被這一層限縮了。
 - **`blocked` 噪音若真的發生怎麼收**：先照選定方向做，實際被無法回答的畫面震到幾次是下一層的輸入。

@@ -98,8 +98,13 @@ The session list still *discloses* a pane running without a gate: a card marked 
 | `CC_MOBILE_TRUSTED_USER` | none | Tailnet login allowed to reach this server, compared against the `Tailscale-User-Login` header. When set, every request that does not carry it — HTTP **and** WebSocket upgrade — gets `403 forbidden: identity`. Unset (or whitespace-only) the check does not run at all. **Only meaningful behind `tailscale serve`**, which injects the header and strips a client-supplied one; do not set it when reaching the server through the Vite dev proxy, which injects nothing and would lock you out. Example: `CC_MOBILE_TRUSTED_USER=you@github` |
 | `CC_MOBILE_ALLOWED_ORIGINS` | none | Comma-separated origins accepted on a WebSocket upgrade regardless of the same-origin rule. Only needed if the `Origin` a browser sends cannot match the `Host` the server sees (a proxy that rewrites `Host`). Example: `CC_MOBILE_ALLOWED_ORIGINS=https://dev-machine.tailnet.ts.net` |
 | `CC_MOBILE_VAPID_PUBLIC_KEY`, `CC_MOBILE_VAPID_PRIVATE_KEY`, `CC_MOBILE_VAPID_SUBJECT` | none | VAPID keys for web push. Unset, `/api/push/public-key` answers 503. |
-
-The optional second herdr socket (`CC_MOBILE_HANGAR_SESSION`), the launch API (`CC_MOBILE_LAUNCH_TOKEN`, `CC_MOBILE_VAULT_ROOT`), push scope and the audit log path are documented in [CLAUDE.md](CLAUDE.md).
+| `CC_MOBILE_PUSH_SCOPE` | `phone-last` | Which cockpit panes may push: `phone-last` (only a pane whose current turn the phone started) or `all`. Hangar panes always push. Any other value stops the server at startup. |
+| `CC_MOBILE_HANGAR_SESSION` | none | Name of a second herdr session, the hangar, whose socket is `~/.config/herdr/sessions/<name>/herdr.sock` ([ADR-018](docs/adr/018-hangar-second-socket-and-push-scope.md)). A hangar pane's session key is `<name>@<pane_id>`. Must match `[A-Za-z0-9_-]+`, or the server stops at startup. Unset, there is no hangar and `POST /api/launch` answers `503 hangar_unavailable`. |
+| `CC_MOBILE_HANGAR_CAP` | performance cores − 2 (min 1), or 4 if the core count is unknown | How many agents the hangar runs at once; launches past it are queued. Blank counts as unset; anything but a positive integer stops the server at startup. |
+| `CC_MOBILE_LAUNCH_TOKEN` | none | Bearer token for `POST /api/launch` (`server/launch.ts`), which starts an Obsidian task card on the hangar. Unset or blank, the route answers `503 launch_disabled`. |
+| `CC_MOBILE_VAULT_ROOT` | none | Obsidian vault root that launch cards are read from (`~` is expanded). A launch's `vault` must equal its basename. Unset or blank, `POST /api/launch` answers `503 vault_unconfigured`. |
+| `CC_MOBILE_AGENT_PROFILES` | `~/.claude-mobile/agent-profiles.json` | File of operator-declared launch profiles (`{id, label, kind, args}`). The phone sees only id, label and kind, never `args`. Whitespace-only counts as unset. |
+| `CC_MOBILE_AUDIT_LOG` | `~/.claude-mobile/audit/audit.jsonl` | Path of the write audit log. Meant for an e2e that spawns the server as its own process; whitespace-only counts as unset. |
 
 ## Network Access
 

@@ -46,7 +46,7 @@ depends: []
 - 以下是落選的方向：
   - **清單不再自動擠掉資料夾**：沒有被選，10 筆上限維持不變。
   - **清單由伺服器提供、各裝置共用**：沒有被選，因為這會把手機私有的便利清單變成公開契約。
-  - **一個 project 跨多個資料夾**：沒有被選。真的需要時，可以在 `~/.claude-mobile/agent-profiles.json` 寫一個帶 `--add-dir` 的 operator profile，不必改程式。手機自選額外資料夾則違反「手機只送 profile id、不指定 argv」的裁決（CLAUDE.md〈Security Constraints〉）。
+  - **一個 project 跨多個資料夾**：沒有被選。真的需要時，可以在 `~/.claude-mobile/agent-profiles.json` 寫一個帶 `--add-dir` 的 operator profile，不必改程式。手機自選額外資料夾則違反「手機只送 profile id、不指定 argv」的裁決（AGENTS.md〈Constraints〉）。
 
 ## Suggested skills
 
