@@ -520,7 +520,10 @@ describe("a phone that is looking at the app is not buzzed", () => {
     });
     expect((await post(app, subscription)).status).toBe(201);
 
-    const server = app.listen(0).server as { port: number; stop(force?: boolean): void };
+    const server = app.listen({ port: 0, hostname: "127.0.0.1" }).server as {
+      port: number;
+      stop(force?: boolean): void;
+    };
     const socket = new WsClient(
       `ws://127.0.0.1:${server.port}/ws?device=${encodeURIComponent(DEVICE)}`,
     );

@@ -171,7 +171,7 @@ describe("PermissionSurvivesReconnect", () => {
       agentProfiles: emptyAgentProfileSource(),
       ...tmpPaths(),
     });
-    app.listen(0);
+    app.listen({ port: 0, hostname: "127.0.0.1" });
     const server = app.server;
     if (!server || server.port === undefined) throw new Error("app failed to listen");
 
@@ -228,7 +228,7 @@ describe("ResolvedPromptNotReplayed", () => {
       agentProfiles: emptyAgentProfileSource(),
       ...tmpPaths(),
     });
-    app.listen(0);
+    app.listen({ port: 0, hostname: "127.0.0.1" });
     const server = app.server;
     if (!server || server.port === undefined) throw new Error("app failed to listen");
 
@@ -298,7 +298,7 @@ async function assembled(workspaceLabel?: string) {
     eventBuffer,
     ...tmpPaths(),
   });
-  app.listen(0);
+  app.listen({ port: 0, hostname: "127.0.0.1" });
   const server = app.server;
   if (!server || server.port === undefined) throw new Error("app failed to listen");
   const backend = backendRef.current as AppBackend | null;

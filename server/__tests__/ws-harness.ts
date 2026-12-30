@@ -73,7 +73,10 @@ export async function startWsHarness(
         foreground: overrides.foreground,
       }),
     )
-    .listen(0);
+    // Bound to the address the client dials. A bare `listen(0)` binds the
+    // wildcard, and macOS will hand it a port another process already holds on
+    // 127.0.0.1; the dial below then reaches that process instead.
+    .listen({ port: 0, hostname: "127.0.0.1" });
 
   const port = (app.server as { port: number }).port;
   const query = overrides.deviceName ? `?device=${encodeURIComponent(overrides.deviceName)}` : "";
@@ -89,10 +92,16 @@ export async function startWsHarness(
     for (const listener of [...listeners]) listener(parsed);
   };
 
+  // happy-dom reports a failed handshake with `close` alone, never `error`, so
+  // `close` is what turns a refused connection into a failure instead of a hang.
   await new Promise<void>((resolve, reject) => {
     socket.onopen = () => resolve();
-    socket.onerror = () => reject(new Error("ws harness failed to connect"));
+    socket.onclose = (event) => {
+      const { code } = event as unknown as { code: number };
+      reject(new Error(`ws harness failed to connect to ${url} (close ${code})`));
+    };
   });
+  socket.onclose = null;
 
   return {
     received,
