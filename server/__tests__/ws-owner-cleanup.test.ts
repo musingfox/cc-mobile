@@ -73,7 +73,7 @@ async function startServer(backend: Partial<WsBackend>) {
         agentProfiles: emptyAgentProfileSource(),
       }),
     )
-    .listen(0);
+    .listen({ port: 0, hostname: "127.0.0.1" });
   const port = (app.server as { port: number }).port;
 
   async function connect(): Promise<Conn> {

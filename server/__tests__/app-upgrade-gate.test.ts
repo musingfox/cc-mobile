@@ -2,7 +2,7 @@
  * app-upgrade-gate.test.ts — the claim no synthetic request can witness: a
  * refused connection never becomes a WebSocket at all.
  *
- * These go through a real handshake against `createApp(...).listen(0)`, because
+ * These go through a real handshake against `createApp(...)` on an ephemeral loopback port, because
  * "no socket exists" is a property of the socket, not of a status code. A
  * rejection surfaces on the client as an `error` event with no close frame, so
  * every assertion here is on `error` / `open`, never on a close code.

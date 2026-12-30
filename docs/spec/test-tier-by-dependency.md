@@ -57,7 +57,7 @@ spawn is a call to `Bun.spawn`, the Bun shell, or an import of
 `Bun.serve(` — directly, or through an in-file binding such as
 `serverConfig.port` — or a `Bun.serve` that names no port at all and so takes
 3000; grepping the bare call would be red on day one, because every bind in the
-gate is `.listen(0)`. A write is a filesystem call whose path argument,
+gate is to port 0. A write is a filesystem call whose path argument,
 followed through in-file bindings and path-building calls, is rooted at a
 string literal, `import.meta`, `__dirname`, `process.cwd()` or `homedir()`; or
 a call into the upload functions without the root `server/upload-manager.ts`
@@ -68,8 +68,8 @@ comply.
 
 What the scan cannot see stays a rule the reader holds, not a receipt: a path
 that arrives through a function parameter or from a helper module (imported,
-not collected — `ws-harness.ts` and `app-gate-harness.ts` both bind
-`.listen(0)` today), and a production default under the home directory that the
+not collected — `ws-harness.ts` and `app-gate-harness.ts` both bind port 0 on
+127.0.0.1 today), and a production default under the home directory that the
 guard's list does not name. The guard went red on the files it was written
 against, planted back into collected paths: the old `server/static.test.ts`
 writing `<repo>/test-dist`, the old upload tests writing the home cache, and

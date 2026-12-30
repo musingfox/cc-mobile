@@ -75,7 +75,7 @@ export interface ListenedGatedApp {
 
 /** The same app on an ephemeral port, for real-handshake assertions. */
 export function listenGatedApp(gateEnv?: Record<string, string | undefined>): ListenedGatedApp {
-  const app = gatedApp(gateEnv).listen(0);
+  const app = gatedApp(gateEnv).listen({ port: 0, hostname: "127.0.0.1" });
   const server = app.server as { port: number; stop(force?: boolean): void } | null;
   if (!server) throw new Error("gated app failed to listen");
   return {

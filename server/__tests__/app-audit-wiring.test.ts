@@ -78,7 +78,7 @@ describe("AssembledServerAuditWiring", () => {
   test("a real WebSocket prompt writes exactly one prompt_send record", async () => {
     const paths = tmpPaths();
     const app = createApp(testServerConfig, { backend: spyBackend(), ...paths });
-    app.listen(0);
+    app.listen({ port: 0, hostname: "127.0.0.1" });
     const server = app.server;
     if (!server || server.port === undefined) throw new Error("app failed to listen");
     const socket = await connect(server.port);
@@ -95,7 +95,7 @@ describe("AssembledServerAuditWiring", () => {
   test("assembly and listen leave the audit path absent until an action occurs", () => {
     const paths = tmpPaths();
     const app = createApp(testServerConfig, { backend: spyBackend(), ...paths });
-    app.listen(0);
+    app.listen({ port: 0, hostname: "127.0.0.1" });
     const server = app.server;
     if (!server || server.port === undefined) throw new Error("app failed to listen");
     try {
