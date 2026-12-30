@@ -1,7 +1,7 @@
 
  ▐▛███▜▌   Claude Code v2.1.179
 ▝▜█████▛▘  Opus 4.8 (1M context) with medium effort · Claude Max
-  ▘▘ ▝▝    /private/tmp/context-flow-pi-1781697108-93141-22998/shards/A/work
+  ▘▘ ▝▝    /private/tmp/worker-sessions-1781697108-93141-22998/shards/A/work
 
 
 
@@ -25,5 +25,5 @@
 ────────────────────────────────────────────────────────────────────────────────────────────────────
 ❯ 
 ────────────────────────────────────────────────────────────────────────────────────────────────────
-  work | Opus 4.8 (1M context) | ░░░░░░░░░░░░░░░ 0% | (ctxflow/context-flow-pi-1781697108-93141-22…
+  work | Opus 4.8 (1M context) | ░░░░░░░░░░░░░░░ 0% | (workers/worker-sessions-1781697108-93141-22…
   ⏵⏵ auto mode on (shift+tab to cycle) · ← for agents

@@ -25,7 +25,7 @@ describe("BlockedPromptParse", () => {
     // A tool gate, not a question: what the caller keys its timeout policy on.
     expect(parsed?.promptKind).toBe("permission");
     expect(parsed?.toolLabel).toBe("Bash command");
-    expect(parsed?.argumentText).toBe("touch /private/tmp/cf-0802-JmBO/probe/cwd/canary2.txt");
+    expect(parsed?.argumentText).toBe("touch /private/tmp/wk-0802-JmBO/probe/cwd/canary2.txt");
     expect(parsed?.description).toBe("Create empty canary2.txt file");
     expect(parsed?.options).toEqual([
       { id: "1", label: "Yes", keystroke: "1" },

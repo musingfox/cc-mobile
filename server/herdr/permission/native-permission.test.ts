@@ -134,7 +134,7 @@ describe("NativePermissionRequestEmit", () => {
     expect(request.sessionId).toBe(PANE);
     expect(request.tool.name).toBe("Bash command");
     expect(request.tool.parameters.text).toBe(
-      "touch /private/tmp/cf-0802-JmBO/probe/cwd/canary2.txt",
+      "touch /private/tmp/wk-0802-JmBO/probe/cwd/canary2.txt",
     );
     expect(request.tool.parameters.description).toBe("Create empty canary2.txt file");
     expect(request.options).toHaveLength(3);
